@@ -1,6 +1,6 @@
 import unittest
 
-from parser import extract_job_keywords, rule_based_ats_analysis
+from parser import extract_job_keywords, is_likely_resume, rule_based_ats_analysis
 
 
 class AtsAnalysisTests(unittest.TestCase):
@@ -38,6 +38,17 @@ class AtsAnalysisTests(unittest.TestCase):
             ),
         )
         self.assertEqual(result, rule_based_ats_analysis(self.resume, self.job_description))
+
+    def test_rejects_unrelated_pdf_text_and_accepts_resume_text(self):
+        unrelated_text = "Quarterly revenue report. Sales increased in the second quarter."
+        resume_text = (
+            "Alex Doe\nalex@example.com\nSkills: Python, SQL\n"
+            "Experience: Built API services for internal reporting.\n"
+            "Education: Bachelor of Science in Computer Science."
+        )
+
+        self.assertFalse(is_likely_resume(unrelated_text))
+        self.assertTrue(is_likely_resume(resume_text))
 
 
 if __name__ == "__main__":

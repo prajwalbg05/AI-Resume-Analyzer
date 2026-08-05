@@ -61,6 +61,15 @@ SCORE_WEIGHTS = {
     "education": 0.10,
 }
 
+RESUME_INDICATORS = (
+    r"\b(resume|curriculum vitae|cv)\b",
+    r"\b(experience|work history|employment|professional experience)\b",
+    r"\b(education|university|college|bachelor|master|ph\.?d)\b",
+    r"\b(skills|technical skills|core competencies|technologies)\b",
+    r"\b(projects?|certifications?|linkedin)\b",
+    r"\b[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}\b",
+)
+
 def extract_text_from_pdf(file_bytes: bytes) -> str:
     """
     Extracts text content from PDF file bytes.
@@ -77,6 +86,19 @@ def extract_text_from_pdf(file_bytes: bytes) -> str:
         return text.strip()
     except Exception as e:
         raise ValueError(f"Failed to extract text from PDF: {str(e)}")
+
+
+def is_likely_resume(text: str) -> bool:
+    """Return whether extracted PDF text contains enough resume-like evidence.
+
+    This intentionally uses multiple broad signals instead of requiring a
+    particular template, so standard resumes are accepted while unrelated PDFs
+    are stopped before costly ATS or AI analysis runs.
+    """
+    if not text or len(text.strip()) < 80:
+        return False
+    matches = sum(bool(re.search(pattern, text, re.IGNORECASE)) for pattern in RESUME_INDICATORS)
+    return matches >= 2
 
 def tokenize_and_clean(text: str) -> list[str]:
     """

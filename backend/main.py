@@ -14,7 +14,7 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-from parser import extract_text_from_pdf, rule_based_ats_analysis
+from parser import extract_text_from_pdf, is_likely_resume, rule_based_ats_analysis
 
 app = FastAPI(title="AI Career Copilot API")
 
@@ -157,6 +157,11 @@ async def analyze_resume(
                 raise HTTPException(
                     status_code=400,
                     detail="Could not extract text from the PDF. Please make sure the PDF is not scanned or password-protected."
+                )
+            if not is_likely_resume(resume_text):
+                raise HTTPException(
+                    status_code=400,
+                    detail="This PDF does not appear to be a resume. Please upload a resume containing details such as skills, experience, education, or projects."
                 )
             
         # 2. Perform rule-based ATS analysis

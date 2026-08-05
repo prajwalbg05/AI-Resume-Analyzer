@@ -63,7 +63,9 @@ export default function App() {
       const response = await fetch(`${API_URL}/api/analyze`, { method: 'POST', body: formData });
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.detail || 'Failed to analyze resume. Please check backend connection.');
+        const message = errorData.detail || 'Failed to analyze resume. Please check backend connection.';
+        if (response.status === 400) window.alert(message);
+        throw new Error(message);
       }
       setResults(await response.json());
     } catch (err) {
