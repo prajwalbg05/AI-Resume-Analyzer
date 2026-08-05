@@ -20,7 +20,12 @@ ResumAI analyzes a PDF resume against a job description, calculates a determinis
 - AI: Google Gemini (for coaching content only)
 - PDF parsing: pypdf
 
-## Run locally
+## Documentation
+
+- [Run on a personal laptop](docs/RUN_LOCAL.md)
+- [Deploy for free on Render](docs/DEPLOY_RENDER.md)
+
+## Quick local start
 
 ### Backend
 
@@ -49,16 +54,4 @@ Open the Vite URL shown in the terminal, normally `http://127.0.0.1:5173`.
 
 The analysis endpoint returns a structured report with `ats_score`, `match_percentage`, strengths, weaknesses, skills, a prioritized `resume_suggestions` plan, `resume_rewrite_suggestions`, a cover letter, and grouped interview questions.
 
-## Deploy for free
-
-Deploy the backend as a Render Free Web Service and the frontend as a Render Static Site. See the deployment instructions in the project handoff or configure:
-
-- API root directory: `backend`
-- API build command: `pip install -r requirements.txt`
-- API start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-- Frontend root directory: `frontend`
-- Frontend build command: `npm install && npm run build`
-- Frontend publish directory: `dist`
-- Frontend environment variable: `VITE_API_URL=https://YOUR_API.onrender.com`
-
-Never commit `backend/.env` or your Gemini API key.
+For full setup and deployment guidance, see the documentation links above. Never commit `backend/.env` or your Gemini API key.
