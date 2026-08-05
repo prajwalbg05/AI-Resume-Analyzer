@@ -61,13 +61,25 @@ SCORE_WEIGHTS = {
     "education": 0.10,
 }
 
-RESUME_INDICATORS = (
-    r"\b(resume|curriculum vitae|cv)\b",
-    r"\b(experience|work history|employment|professional experience)\b",
-    r"\b(education|university|college|bachelor|master|ph\.?d)\b",
-    r"\b(skills|technical skills|core competencies|technologies)\b",
-    r"\b(projects?|certifications?|linkedin)\b",
+RESUME_SECTION_INDICATORS = (
+    r"(?im)^\s*(experience|work history|employment history|professional experience)\b",
+    r"(?im)^\s*(education|academic background|qualifications)\b",
+    r"(?im)^\s*(skills|technical skills|core competencies|key skills)\b",
+    r"(?im)^\s*(projects?|professional projects?)\b",
+)
+
+RESUME_SUPPORTING_INDICATORS = (
     r"\b[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}\b",
+    r"\b(linkedin\.com|github\.com)\b",
+    r"\b\d+(?:\.\d+)?\+?\s*(?:years?|yrs?)\b",
+    r"\b(developer|engineer|analyst|designer|manager|consultant|intern)\b",
+)
+
+NON_RESUME_DOCUMENT_INDICATORS = (
+    r"\bcertificate\s+(?:is\s+)?awarded\b",
+    r"\bsuccessfully\s+complet(?:ed|ing)\s+(?:the\s+)?course\b",
+    r"\bissued\s+on:\b",
+    r"\bto\s+verify,?\s+scan\s+(?:the\s+)?qr\s+code\b",
 )
 
 def extract_text_from_pdf(file_bytes: bytes) -> str:
@@ -97,8 +109,13 @@ def is_likely_resume(text: str) -> bool:
     """
     if not text or len(text.strip()) < 80:
         return False
-    matches = sum(bool(re.search(pattern, text, re.IGNORECASE)) for pattern in RESUME_INDICATORS)
-    return matches >= 2
+    if any(re.search(pattern, text, re.IGNORECASE) for pattern in NON_RESUME_DOCUMENT_INDICATORS):
+        return False
+    section_matches = sum(bool(re.search(pattern, text, re.IGNORECASE)) for pattern in RESUME_SECTION_INDICATORS)
+    supporting_matches = sum(bool(re.search(pattern, text, re.IGNORECASE)) for pattern in RESUME_SUPPORTING_INDICATORS)
+    # A resume normally has multiple dedicated sections. A concise resume can
+    # still pass with one section plus two independent supporting signals.
+    return section_matches >= 2 or (section_matches >= 1 and supporting_matches >= 2)
 
 def tokenize_and_clean(text: str) -> list[str]:
     """

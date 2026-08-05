@@ -324,6 +324,9 @@ preface, or additional keys. The JSON response MUST follow this exact schema:
             status_code=502,
             detail="The AI assistant returned an invalid response format. Please try again."
         )
+    except HTTPException:
+        # Preserve user-facing validation errors such as non-resume PDFs.
+        raise
     except Exception as e:
         logger.error(f"Error analyzing resume: {str(e)}")
         raise HTTPException(

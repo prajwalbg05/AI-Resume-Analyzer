@@ -50,6 +50,25 @@ class AtsAnalysisTests(unittest.TestCase):
         self.assertFalse(is_likely_resume(unrelated_text))
         self.assertTrue(is_likely_resume(resume_text))
 
+    def test_rejects_course_certificate_text(self):
+        certificate_text = (
+            "Prajwal B G\nDatabase and SQL\nThe certificate is awarded to\n"
+            "for successfully completing the course on July 26, 2024\n"
+            "Issued on: Friday, July 26, 2024\n"
+            "To verify, scan the QR code at https://verify.onwingspan.com"
+        )
+
+        self.assertFalse(is_likely_resume(certificate_text))
+
+    def test_rejects_general_document_with_isolated_resume_words(self):
+        document_text = (
+            "Training brochure for a database course. The course builds skills in SQL "
+            "and introduces projects for learners. Register today to receive course materials, "
+            "attendance information, and a completion certificate."
+        )
+
+        self.assertFalse(is_likely_resume(document_text))
+
 
 if __name__ == "__main__":
     unittest.main()
