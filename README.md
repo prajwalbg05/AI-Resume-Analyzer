@@ -2,6 +2,17 @@
 
 ResumAI analyzes a PDF resume against a job description, calculates a deterministic ATS score, and provides evidence-based career coaching.
 
+## Live deployment
+
+Update these links after deploying the two Render services:
+
+| Service | Live URL |
+| --- | --- |
+| Web application | `https://YOUR_FRONTEND.onrender.com` |
+| API health check | `https://YOUR_BACKEND.onrender.com/api/health` |
+
+The frontend uses the API URL configured through `VITE_API_URL` during its Render build.
+
 ## Features
 
 - Deterministic ATS scoring: skills 40%, keywords 30%, experience 20%, education 10%
