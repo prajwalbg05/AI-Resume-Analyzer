@@ -27,11 +27,17 @@ Never commit `backend/.env`. Render stores the Gemini key as a secret environmen
 | Start Command | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
 | Instance Type | `Free` |
 
-4. Add an environment variable:
+The repository pins this service to Python 3.11 through `backend/.python-version`.
+If you created the Render service before this commit, also add `PYTHON_VERSION`
+with the fully qualified value `3.11.11` in Render's Environment page, then
+redeploy.
+
+4. Add environment variables:
 
 | Key | Value |
 | --- | --- |
 | `GEMINI_API_KEY` | Your Gemini API key |
+| `PYTHON_VERSION` | `3.11.11` (optional when `.python-version` is deployed) |
 
 5. Click **Create Web Service** and wait for the deploy to complete.
 6. Copy the public service URL, for example: `https://ai-resume-analyzer-api.onrender.com`.
