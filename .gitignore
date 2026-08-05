@@ -1,0 +1,16 @@
+# Secrets and local Python state
+backend/.env
+backend/.venv/
+backend/__pycache__/
+backend/*.log
+backend/*.py[cod]
+
+# Frontend build and local dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/*.log
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
